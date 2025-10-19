@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      background-color: #f4f7f9;
+      margin: 0;
+      padding: 24px;
+      color: #444444;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .header {
+      background: #024b59;
+      color: #ffffff;
+      padding: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .subheader {
+      padding: 16px 24px;
+      border-bottom: 2px solid #f0f0f0;
+      background: #fafafa;
+    }
+
+    .subheader strong {
+      font-size: 16px;
+      color: #012c3c;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+    }
+
+    .grid-row {
+      display: flex;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .grid-cell {
+      padding: 12px 24px;
+      flex: 1;
+    }
+
+    .grid-cell:first-child {
+      font-weight: bold;
+      color: #012c3c;
+      max-width: 40%;
+    }
+
+    .summary {
+      padding: 20px 24px;
+      background: #fdfdfd;
+      border-top: 2px solid #f0f0f0;
+      font-size: 15px;
+    }
+
+    .footer {
+      padding: 16px;
+      font-size: 12px;
+      color: #888888;
+      text-align: center;
+      background: #fafafa;
+      border-top: 2px solid #f0f0f0;
+    }
+  </style>
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header / Branding -->
+            <div class="header">{AppName}</div>
+
+            <!-- Subheader: Run info + status pill -->
+            <div class="subheader">
+                <strong>{ScheduleDisplayLabel}</strong>
+                <div>Start: {Start}</div>
+                <div>End: {End}</div>
+                <div>
+                    {StatusPill}
+                </div>
+            </div>
+
+            <!-- Grid: optional metadata -->
+            <div class="grid">
+                {GridRows}
+            </div>
+
+            <!-- Summary / Result -->
+            <div class="summary">
+                {OutcomeSummary}
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                This is an automated message from {AppName}
+            </div>
+        </div>
+    </body>
+</html>
