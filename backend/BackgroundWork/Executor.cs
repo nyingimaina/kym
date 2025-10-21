@@ -1,3 +1,4 @@
+using auto_dial;
 using KYM.Configurations;
 using KYM.Persistance;
 using KYM.Reporting;
@@ -7,6 +8,7 @@ using Microsoft.Extensions.Options;
 
 namespace KYM.BackgroundWork
 {
+    [ServiceLifetime(ServiceLifetime.Scoped)]
     public class Executor
     {
         private readonly int maxRetries = 10;
@@ -46,7 +48,7 @@ namespace KYM.BackgroundWork
             {
                 if (runHistory != null)
                 {
-                    
+
                     runHistory.Upsert();
                     await reporter.SendReportAsync(runHistory);
                 }
@@ -103,7 +105,7 @@ namespace KYM.BackgroundWork
                 }
 
             }
-                
+
             return runHistory;
         }
 
@@ -188,7 +190,7 @@ namespace KYM.BackgroundWork
             }
 
             var delay = TimeSpan.FromSeconds(Math.Pow(2, attempt) * BaseDelaySeconds);
-            logger.LogInformation($"Retrying worker {worker.GetType().Name} in {delay.TotalSeconds} seconds..." );
+            logger.LogInformation($"Retrying worker {worker.GetType().Name} in {delay.TotalSeconds} seconds...");
 
             try
             {

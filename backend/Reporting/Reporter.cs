@@ -1,3 +1,4 @@
+using auto_dial;
 using KYM.Emailing;
 using KYM.RunHistories;
 
@@ -8,6 +9,7 @@ namespace KYM.Reporting
         Task SendReportAsync(RunHistory runHistory);
     }
 
+    [ServiceLifetime(ServiceLifetime.Scoped)]
     public class Reporter : IReporter
     {
         private readonly IEmailHelper emailHelper;
@@ -32,10 +34,10 @@ namespace KYM.Reporting
             try
             {
                 var emailDetails = await reportBuilder.BuildReportAsync(runHistory);
-               emailHelper.SendEmail(
-                        emailDetails.Subject,
-                        emailDetails.Body,
-                        isHtml: true);
+                emailHelper.SendEmail(
+                         emailDetails.Subject,
+                         emailDetails.Body,
+                         isHtml: true);
             }
             catch (System.Exception e)
             {

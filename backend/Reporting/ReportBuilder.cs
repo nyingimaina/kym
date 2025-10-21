@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using auto_dial;
 using KYM.RunHistories;
 
 namespace KYM.Reporting
@@ -9,6 +10,7 @@ namespace KYM.Reporting
         Task<(string Subject, string Body)> BuildReportAsync(RunHistory runHistory);
     }
 
+    [ServiceLifetime(ServiceLifetime.Scoped)]
     public class ReportBuilder : IReportBuilder
     {
         private readonly string appName;

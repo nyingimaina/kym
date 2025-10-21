@@ -43,7 +43,7 @@ builder.Services
             }
             return new SymmetricPasswordJsonConverter().DecryptValue(password);
         };
-        cfg.EmailConfiguration.Password = decryptPassword(cfg.EmailConfiguration.Password);
+        cfg.Email.Password = decryptPassword(cfg.Email.Password);
     })
     .ValidateOnStart();
 

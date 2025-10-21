@@ -7,19 +7,22 @@ namespace KYM.Emailing
     using System;
     using System.Collections.Generic;
     using System.IO;
+    using KYM.Configurations;
+    using auto_dial;
 
     public interface IEmailHelper
     {
         void SendEmail(string subject, string body, IEnumerable<string>? attachments = null, bool isHtml = false);
     }
 
+    [ServiceLifetime(ServiceLifetime.Scoped)]
     public class EmailHelper : IEmailHelper
     {
         EmailConfiguration emailConfiguration;
 
-        public EmailHelper(IOptions<ScraperConfig> options)
+        public EmailHelper(IOptions<Configuration> options)
         {
-            emailConfiguration = options.Value.EmailConfiguration;
+            emailConfiguration = options.Value.Email;
         }
 
         public void SendEmail(
@@ -41,7 +44,7 @@ namespace KYM.Emailing
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress(emailConfiguration.FromName, emailConfiguration.Username));
 
-            Action<string,Action<InternetAddress>> appendAddresses = (addressType, appenderAction) =>
+            Action<string, Action<InternetAddress>> appendAddresses = (addressType, appenderAction) =>
             {
                 if (string.IsNullOrEmpty(addressType))
                 {

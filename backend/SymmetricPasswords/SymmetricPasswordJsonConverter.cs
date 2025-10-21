@@ -79,7 +79,7 @@ public class SymmetricPasswordJsonConverter : JsonConverter<string>
         {
             // If encryption fails, log the issue and fall back to cleartext.
             // This prevents data loss but exposes the password. This is a trade-off.
-            Console.WriteLine("Encryption failed. Writing cleartext.");
+            Console.WriteLine($"Encryption failed. Writing cleartext. {ex.Message}");
             writer.WriteStringValue(value);
         }
         catch (Exception ex)
